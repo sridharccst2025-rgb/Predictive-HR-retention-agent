@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictive HR Retention Agent</title>
+    <!-- Modern Typography: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Hooks -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <div class="logo-icon"><i class="fa-solid fa-brain"></i></div>
+                <h2>HR Agent</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+                <a href="#employees" class="nav-item active"><i class="fa-solid fa-users"></i> Employees</a>
+                <a href="#strategies" class="nav-item"><i class="fa-solid fa-bullseye"></i> Strategies</a>
+                <a href="#settings" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <div id="dashboard" class="page-view hidden">
+                <header class="top-header animate-fade-in-down" style="margin-bottom: 32px;">
+                    <div>
+                        <h1 class="page-title">Overview Dashboard</h1>
+                        <p class="subtitle text-muted">AI-Powered Turnover Prediction</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="window.shareDashboard()">
+                            <i class="fa-solid fa-share-nodes"></i> Share Link
+                        </button>
+                        <button class="btn btn-primary" onclick="window.exportReport()">
+                            <i class="fa-solid fa-download"></i> Export Data
+                        </button>
+                    </div>
+                </header>
+
+                <section class="kpi-grid animate-fade-in-up">
+                    <div class="kpi-card glass-panel">
+                        <div class="kpi-icon var-blue">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div class="kpi-data">
+                            <h3>Total Employees</h3>
+                            <div class="kpi-value" id="kpi-total">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card glass-panel">
+                        <div class="kpi-icon var-red">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <div class="kpi-data">
+                            <h3>High Risk Count</h3>
+                            <div class="kpi-value var-red" id="kpi-high-risk">0</div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card glass-panel">
+                        <div class="kpi-icon var-purple">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div class="kpi-data">
+                            <h3>Agent Status</h3>
+                            <div class="kpi-value var-purple">Active</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Employees View -->
+            <div id="employees" class="page-view">
+                <section class="table-container glass-panel animate-fade-in-up">
+                    <div class="table-header">
+                        <h3>Employee Risk Directory</h3>
+                        <div class="table-actions">
+                            <div class="search-box">
+                                <i class="fa-solid fa-search"></i>
+                                <input type="text" id="search-input" placeholder="Search by name or role...">
+                            </div>
+                            <button class="btn btn-primary" onclick="window.runBatchAnalysis()">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Run AI Analysis
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Role</th>
+                                    <th>Tenure (Years)</th>
+                                    <th>Performance</th>
+                                    <th>Engagement</th>
+                                    <th>Risk Level</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employee-tbody">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Strategies View -->
+            <div id="strategies" class="page-view hidden">
+                <section class="table-container glass-panel animate-fade-in-up">
+                    <div class="table-header">
+                        <h3>Active Retention Strategies</h3>
+                    </div>
+                    <div id="global-strategies-container" style="padding: 24px; padding-top: 0;">
+                        <p class="text-muted">Global strategy repository. Run AI Analysis on employees to dynamically generate strategies here.</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Settings View -->
+            <div id="settings" class="page-view hidden">
+                <section class="table-container glass-panel animate-fade-in-up">
+                    <div class="table-header">
+                        <h3>Agent Settings</h3>
+                    </div>
+                    <div style="padding: 24px;">
+                        <p class="text-muted" style="margin-bottom: 24px;">Configure model parameters and risk thresholds. Changes require re-running AI Analysis to take effect.</p>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 600px;">
+                            <div>
+                                <label style="display: block; margin-bottom: 8px; font-weight: 500;">High Risk Threshold (Default: 60)</label>
+                                <input type="number" id="setting-high-risk" class="input-field" style="width: 100%;" value="60">
+                            </div>
+                            <div>
+                                <label style="display: block; margin-bottom: 8px; font-weight: 500;">Medium Risk Threshold (Default: 35)</label>
+                                <input type="number" id="setting-med-risk" class="input-field" style="width: 100%;" value="35">
+                            </div>
+                            <div>
+                                <label style="display: block; margin-bottom: 8px; font-weight: 500;">Compensation Risk Weight</label>
+                                <input type="number" id="setting-comp-weight" class="input-field" style="width: 100%;" value="40">
+                            </div>
+                            <div>
+                                <label style="display: block; margin-bottom: 8px; font-weight: 500;">Commute Risk Weight</label>
+                                <input type="number" id="setting-commute-weight" class="input-field" style="width: 100%;" value="30">
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary" style="margin-top: 32px;" onclick="window.saveSettings()">
+                            <i class="fa-solid fa-save"></i> Save Settings
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="employee-modal" class="modal-overlay hidden">
+        <div class="modal-content glass-panel">
+            <button class="modal-close" onclick="window.closeModal()">&times;</button>
+            <div class="modal-body" id="modal-body-content">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/agent.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

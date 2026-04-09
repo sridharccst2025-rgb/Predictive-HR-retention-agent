@@ -1,0 +1,68 @@
+{
+  "overview_metrics": {
+    "total_employees": 50,
+    "risk_counts": {
+      "high_risk": 8,
+      "medium_risk": 14,
+      "low_risk": 28
+    },
+    "average_performance": 8.4,
+    "average_engagement": 6.8
+  },
+  "risk_distribution_chart_data": {
+    "labels": ["High Risk", "Medium Risk", "Low Risk"],
+    "values": [16, 28, 56] 
+  },
+  "ai_insights": [
+    "Engineering department shows a 22% spike in turnover probability tied to commute fatigue (>90 mins).",
+    "Top performers (Score >9.0) in the Product team are experiencing 'Career Stagnation' (0 promotions in 24 months).",
+    "Sales Executive engagement dropped by 14% this quarter, highly correlating with base salary market gaps.",
+    "Data Scientist cohort indicates strong retention despite high workload, driven by recent Flexible Hours policy implementation."
+  ],
+  "high_risk_alerts": [
+    {
+      "name": "Surya Karthikeyan",
+      "role": "Senior Frontend Engineer",
+      "reason": "Compensation is 18% below current market benchmark. Commute > 75 mins."
+    },
+    {
+      "name": "Arjun Venkat",
+      "role": "DevOps Engineer",
+      "reason": "Top Performer (9.9) showing sudden drop in weekly pulse engagement scores."
+    },
+    {
+      "name": "Praveen Chandra",
+      "role": "Sales Executive",
+      "reason": "High burnout indicator: 60+ hour work weeks logged consecutively over 4 weeks."
+    },
+    {
+      "name": "Nithya Menen",
+      "role": "Product Manager",
+      "reason": "Career Stagnation: Zero upward mobility interventions in 2.5 years."
+    },
+    {
+      "name": "Madhan Kumar",
+      "role": "Backend Engineeer",
+      "reason": "Recent shift to lower-impact projects indicates severe disengagement."
+    }
+  ],
+  "department_analysis": [
+    { "department": "Engineering", "high": 4, "medium": 5, "low": 8 },
+    { "department": "Product", "high": 2, "medium": 3, "low": 5 },
+    { "department": "Sales", "high": 2, "medium": 4, "low": 6 },
+    { "department": "Marketing", "high": 0, "medium": 1, "low": 4 },
+    { "department": "HR", "high": 0, "medium": 1, "low": 5 }
+  ],
+  "retention_recommendations": [
+    "Implement an immediate 10-15% market adjustment for Engineering top-performers.",
+    "Offer 3-day mandatory Remote Work options for employees with commute times exceeding 60 minutes.",
+    "Deploy a 'Mid-Level Leadership Track' for Product Managers hitting the 2-year tenure plateau.",
+    "Introduce spot bonuses or equity refreshers for High-Risk Key Talent to secure immediate 12-month commitment.",
+    "Mandate 1-on-1 'Stay Interviews' for the Sales team to address recent drops in engagement levels."
+  ],
+  "employee_trends": {
+    "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+    "engagement_trend": [8.2, 8.0, 7.8, 7.5, 7.1, 6.8],
+    "turnover_risk_index": [12, 14, 15, 18, 22, 26]
+  }
+}
